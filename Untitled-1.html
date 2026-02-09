@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💗</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        font-family:'Segoe UI', sans-serif;
+        background: linear-gradient(180deg, #ffd1e8, #ff9ecf);
+        overflow:hidden;
+    }
+
+    /* tim bay nền */
+    .bg-hearts span{
+        position:absolute;
+        color: rgba(255,255,255,0.6);
+        font-size:20px;
+        animation: float 10s linear infinite;
+    }
+
+    @keyframes float{
+        from{ transform: translateY(100vh); }
+        to{ transform: translateY(-10vh); }
+    }
+
+    /* dây treo ảnh */
+    .gallery{
+        position:absolute;
+        top:30px;
+        width:100%;
+        text-align:center;
+    }
+
+    .string{
+        position:relative;
+        height:180px;
+    }
+
+    .string::before{
+        content:"";
+        position:absolute;
+        left:10%;
+        right:10%;
+        top:30px;
+        height:2px;
+        background:#e91e63;
+    }
+
+    .photo{
+        display:inline-block;
+        position:relative;
+        top:45px;
+        margin:0 15px;
+        transform: rotate(var(--r));
+    }
+
+    .photo img{
+        width:120px;
+        height:150px;
+        object-fit:cover;
+        border-radius:10px;
+        border:5px solid white;
+        box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    /* phong bì */
+    .envelope{
+        position:absolute;
+        bottom:80px;
+        left:50%;
+        transform:translateX(-50%);
+        width:320px;
+        height:220px;
+        background:#ff6fa5;
+        border-radius:18px;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        cursor:pointer;
+        box-shadow:0 20px 40px rgba(0,0,0,0.35);
+        z-index:5;
+    }
+
+    .envelope::before{
+        content:"💌";
+        font-size:60px;
+    }
+
+    .hint{
+        position:absolute;
+        bottom:-40px;
+        color:#e91e63;
+    }
+
+    /* màn hình thư */
+    .letter{
+        position:fixed;
+        inset:0;
+        display:none;
+        justify-content:center;
+        align-items:center;
+        background:rgba(0,0,0,0.4);
+        z-index:10;
+    }
+
+    .content{
+        background:#fff0f6;
+        padding:35px;
+        width:600px;
+        max-width:90%;
+        border-radius:22px;
+        text-align:center;
+        animation: pop 0.6s ease;
+    }
+
+    @keyframes pop{
+        from{ transform:scale(0.6); opacity:0; }
+        to{ transform:scale(1); opacity:1; }
+    }
+
+    /* trái tim đập */
+    .heart{
+        position:relative;
+        margin:20px auto;
+        width:80px;
+        height:80px;
+        background:#e91e63;
+        transform:rotate(-45deg);
+        animation: beat 1s infinite;
+    }
+
+    .heart::before,
+    .heart::after{
+        content:"";
+        position:absolute;
+        width:80px;
+        height:80px;
+        background:#e91e63;
+        border-radius:50%;
+    }
+
+    .heart::before{ top:-40px; left:0; }
+    .heart::after{ left:40px; top:0; }
+
+    @keyframes beat{
+        0%,100%{ transform:rotate(-45deg) scale(1); }
+        50%{ transform:rotate(-45deg) scale(1.2); }
+    }
+
+    /* tim nhỏ bay */
+    .particles span{
+        position:absolute;
+        font-size:14px;
+        color:#ff4d88;
+        animation: fly 2s linear forwards;
+    }
+
+    @keyframes fly{
+        from{ opacity:1; transform:translate(0,0); }
+        to{ opacity:0; transform:translate(var(--x), var(--y)); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- tim nền -->
+<div class="bg-hearts">
+    <span style="left:10%; animation-delay:0s;">💗</span>
+    <span style="left:30%; animation-delay:2s;">💖</span>
+    <span style="left:50%; animation-delay:4s;">💘</span>
+    <span style="left:70%; animation-delay:1s;">💕</span>
+    <span style="left:90%; animation-delay:3s;">💞</span>
+</div>
+
+<!-- ảnh treo -->
+<div class="gallery">
+    <div class="string">
+        <div class="photo" style="--r:-6deg">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+        </div>
+        <div class="photo" style="--r:4deg">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1">
+        </div>
+        <div class="photo" style="--r:-2deg">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9">
+        </div>
+    </div>
+</div>
+
+<!-- phong bì -->
+<div class="envelope" id="openBtn">
+    <div class="hint">Click hoặc Enter 💗</div>
+</div>
+
+<!-- thư -->
+<div class="letter" id="letter">
+    <div class="content">
+        <h2>💖 Valentine 💖</h2>
+        <div class="heart"></div>
+        <p>
+            Có những điều không cần nói quá nhiều,
+            chỉ cần cảm nhận bằng trái tim.
+            <br><br>
+            Cảm ơn vì đã xuất hiện,
+            vì đã làm cho từng khoảnh khắc
+            trở nên dịu dàng hơn 💕
+        </p>
+    </div>
+</div>
+
+<script>
+const openBtn = document.getElementById("openBtn");
+const letter = document.getElementById("letter");
+
+function openLetter(){
+    letter.style.display="flex";
+    for(let i=0;i<40;i++){
+        const h=document.createElement("span");
+        h.innerText="💗";
+        h.style.setProperty("--x",Math.random()*200-100+"px");
+        h.style.setProperty("--y",Math.random()*200-100+"px");
+        h.className="particles-heart";
+        h.style.position="absolute";
+        h.style.left="50%";
+        h.style.top="50%";
+        h.style.animation="fly 2s linear forwards";
+        letter.appendChild(h);
+        setTimeout(()=>h.remove(),2000);
+    }
+}
+
+openBtn.onclick=openLetter;
+document.addEventListener("keydown",e=>{
+    if(e.key==="Enter") openLetter();
+});
+letter.onclick=()=>letter.style.display="none";
+</script>
+
+</body>
+</html>
